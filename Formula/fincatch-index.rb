@@ -1,5 +1,5 @@
 class FincatchIndex < Formula
-  desc "Build and run your own stock index on FinCatch data, with an optional LLM agent analyst"
+  desc "Run your own stock index on FinCatch data, with an optional LLM agent analyst"
   homepage "https://github.com/FinCatch/fincatch-index-app"
   url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "5864faa3420922dc94806a0f89c1fbb716bd45614ceb2e34163a2904183480e1"
@@ -7,7 +7,7 @@ class FincatchIndex < Formula
   depends_on "python@3.12"
 
   def install
-    python = Formula["python@3.12"].opt_bin/"python3.12"
+    python = formula_opt_bin("python@3.12")/"python3.12"
     system python, "-m", "venv", libexec
     # wheels from PyPI (pandas, numpy, scipy, pyarrow); building them from source is not practical
     system libexec/"bin/pip", "install", "--no-cache-dir", "--upgrade", "pip"
@@ -39,6 +39,6 @@ class FincatchIndex < Formula
     assert_match "FinCatch Index app", shell_output("#{bin}/fci --help")
     ENV["FCI_HOME"] = testpath
     system bin/"fci", "status"
-    assert_predicate testpath/"books.json", :exist?
+    assert_path_exists testpath/"books.json"
   end
 end
