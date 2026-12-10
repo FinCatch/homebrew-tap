@@ -1,8 +1,8 @@
 class FincatchIndex < Formula
   desc "Run your own stock index on FinCatch data, with an optional LLM agent analyst"
   homepage "https://github.com/FinCatch/fincatch-index-app"
-  url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "169d2421a450da672d86b45b8a68c7e402a8cf7baec1cb6b162dedfdae533fa8"
+  url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "60922722add62b21527d01dfd948d02cb146f9d755f4094a8c911e73674f7ec2"
 
   depends_on "python@3.12"
 
