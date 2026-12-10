@@ -1,8 +1,8 @@
 class FincatchIndex < Formula
   desc "Run your own stock index on FinCatch data, with an optional LLM agent analyst"
   homepage "https://github.com/FinCatch/fincatch-index-app"
-  url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "83bc7a3a25ddff90b428c4902366581937f4ae19ce40728015be2239327304c7"
+  url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "6229d534ad873fa243e2682f618b228ea85274fc17ebfe20375de7b5e19e50bf"
 
   depends_on "python@3.12"
 
@@ -27,7 +27,8 @@ class FincatchIndex < Formula
 
   def caveats
     <<~EOS
-      Start the app:          fci ui
+      Add the Mac app:        fci install-app   (then open FinCatch Index from Launchpad or Spotlight)
+      Or open it directly:    fci app           (or fci ui for a browser tab)
       Run it automatically:   brew services start fincatch-index
       Your keys, indices and history live in:
         ~/Library/Application Support/FinCatch Index   (macOS)
