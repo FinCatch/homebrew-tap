@@ -1,8 +1,8 @@
 class FincatchIndex < Formula
-  desc "Run your own stock index on FinCatch data, with an optional LLM agent analyst"
+  desc "FinCatch Portfolio Builder: build rules-based portfolios on FinCatch evidence, with an optional AI analyst"
   homepage "https://github.com/FinCatch/fincatch-portfolio-builder"
-  url "https://github.com/FinCatch/fincatch-index-app/archive/refs/tags/v0.15.3.tar.gz"
-  sha256 "069bd3837bc001e273195867eb5ce59bd2d307f6edf48dbace352dac97774b22"
+  url "https://github.com/FinCatch/fincatch-portfolio-builder/archive/refs/tags/v0.16.0.tar.gz"
+  sha256 "05d144a35535208498c3add8e852bfacadf276e97dbfe39d5edb843a09125196"
   license "MIT"
 
   depends_on "python@3.12"
@@ -28,17 +28,17 @@ class FincatchIndex < Formula
 
   def caveats
     <<~EOS
-      Add the Mac app:        fci install-app   (then open FinCatch Index from Launchpad or Spotlight)
+      Add the Mac app:        fci install-app   (then open FinCatch Portfolio Builder from Launchpad or Spotlight)
       Or open it directly:    fci app           (or fci ui for a browser tab)
       Run it automatically:   brew services start fincatch-index
-      Your keys, indices and history live in:
+      Your keys, portfolios and history live in:
         ~/Library/Application Support/FinCatch Index   (macOS)
       and are kept when you upgrade or uninstall.
     EOS
   end
 
   test do
-    assert_match "FinCatch Index app", shell_output("#{bin}/fci --help")
+    assert_match "FinCatch Portfolio Builder", shell_output("#{bin}/fci --help")
     ENV["FCI_HOME"] = testpath
     system bin/"fci", "status"
     assert_path_exists testpath/"books.json"
